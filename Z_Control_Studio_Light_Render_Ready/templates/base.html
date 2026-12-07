@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="description" content="An interactive Z-transform and digital control systems analysis studio.">
+  <title>{% block title %}Z-Control Studio{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">Z</span><span><b>Z-CONTROL</b><small>ENGINEERING STUDIO</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <a class="{% if request.endpoint == 'home' %}active{% endif %}" href="/"> <span>⌂</span> Overview</a>
+      <a class="{% if request.endpoint == 'dashboard' %}active{% endif %}" href="/dashboard"><span>▦</span> Dashboard</a>
+    </nav>
+    <div class="nav-label module-label">ANALYSIS MODULES</div>
+    <nav>
+      <a class="{% if request.endpoint == 'm1' %}active{% endif %}" href="/module1"><span class="nav-index">01</span> Pole-zero analysis</a>
+      <a class="{% if request.endpoint == 'm2' %}active{% endif %}" href="/module2"><span class="nav-index">02</span> Plant discretization</a>
+      <a class="{% if request.endpoint == 'm3' %}active{% endif %}" href="/module3"><span class="nav-index">03</span> Digital PID design</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="status-dot"></div><span>Analysis environment ready</span><small>APPLIED MATHEMATICS · DIGITAL CONTROL</small></div>
+  </aside>
+  <main class="main"><header class="topbar"><div><span class="topbar-kicker">CONTROL SYSTEMS LAB</span><strong>Applied Z-Transform Analysis</strong></div><span class="version-pill">INTERACTIVE LAB <i></i></span></header>
+    <div class="page-content">{% block body %}{% endblock %}</div>
+    <footer><span>© Z-Control Studio</span><span>Simulation results are numerical estimates, not laboratory measurements.</span></footer>
+  </main>
+</body></html>
